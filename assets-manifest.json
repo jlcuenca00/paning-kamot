@@ -1,0 +1,57 @@
+{
+  "cover": {
+    "source": "For cover (1).webp",
+    "width": 2048,
+    "height": 1365
+  },
+  "weaving": {
+    "source": "For cover .jpg",
+    "width": 1818,
+    "height": 1212
+  },
+  "sharpening": {
+    "source": "EF6E1F32-1C49-4FB7-88DA-C4A4DACDB37E.webp",
+    "width": 2048,
+    "height": 1365
+  },
+  "preparing": {
+    "source": "56010D8A-8497-4104-877D-5D3E41B78449.webp",
+    "width": 1536,
+    "height": 2048
+  },
+  "fish": {
+    "source": "d 2.jpg",
+    "width": 2048,
+    "height": 1365
+  },
+  "market": {
+    "source": "c302e5a1-d56f-40e3-93fc-80334cd35ff5.jpg",
+    "width": 2048,
+    "height": 1337
+  },
+  "coins": {
+    "source": "98c508e8-89ca-4b2a-92ad-f37a1f807d9c.jpg",
+    "width": 2048,
+    "height": 1365
+  },
+  "exchange": {
+    "source": "BE12DD7D-43B7-43E9-A09A-56609F514757.webp",
+    "width": 2047,
+    "height": 1440
+  },
+  "vendor": {
+    "source": "IMG_8902.webp",
+    "width": 2048,
+    "height": 1365
+  },
+  "carrying": {
+    "source": "c9a8bbac-c178-4013-94a0-0ee5f617e01d.jpg",
+    "width": 1650,
+    "height": 1100
+  },
+  "painting": {
+    "source": "8623807B-031C-499B-BFB1-BA442082BE73.webp",
+    "width": 2048,
+    "height": 1365
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ceb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Paningkamot — a photographic study of hands, work, and everyday endeavour.">
+  <meta name="author" content="Agus Manaban">
+  <title>Paningkamot — Agus Manaban</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23242423'/%3E%3Cpath d='M13 31V9h7c11 0 11 14 0 14h-7' fill='none' stroke='%23d5b77b' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" href="assets/BodoniModa-Bold.ttf" type="font/ttf" crossorigin>
+  <link rel="preload" as="image" href="assets/cover-1600.webp" imagesrcset="assets/cover-800.webp 800w, assets/cover-1600.webp 1600w, assets/cover-2200.webp 2048w" imagesizes="92vw">
+  <link rel="stylesheet" href="style.css?v=13">
+  <script type="module" src="startup.mjs?v=13"></script>
+</head>
+<body>
+  <div id="loader" hidden role="progressbar" aria-label="Loading photographs" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="loading-track"><span class="loading-fill"></span></span></div>
+  <main>
+    <section class="depth-stage" aria-label="Photographic journey">
+      <div class="depth-viewport">
+        <div class="depth-scene" id="photographs" aria-label="Photographs in depth">
+          <div class="cover-presentation">        <div class="cover-composition">
+          <img id="cover" src="assets/cover-1600.webp" srcset="assets/cover-800.webp 800w, assets/cover-1600.webp 1600w, assets/cover-2200.webp 2048w" sizes="92vw" width="2048" height="1365" alt="A woman rests her arms on a window ledge, one hand hanging toward the viewer." fetchpriority="high">
+          <h1><svg viewBox="0 0 2048 1365" role="img" aria-labelledby="album-title">
+            <title id="album-title">Paningkamot</title>
+            <defs><mask id="subject-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="2048" height="1365"><rect width="2048" height="1365" fill="white"/><path fill="black" d="M650 113 C611 104 572 116 545 132 C510 138 473 165 450 198 C430 222 421 251 420 279 C410 304 411 337 416 359 C400 376 400 400 407 422 C407 460 425 499 451 525 C465 544 476 566 484 600 L490 632 L643 646 L649 494 L656 302 L660 119 Z"/><path fill="black" d="M672 0 L745 0 L715 650 L641 650 Z"/><path fill="black" d="M1530 0 L1584 0 L1637 650 L1575 650 Z"/></mask></defs>
+            <g mask="url(#subject-mask)"><g class="title-motion"><text x="146" y="514" textLength="110" lengthAdjust="spacingAndGlyphs" aria-hidden="true">P</text><text x="286" y="514" textLength="140" lengthAdjust="spacingAndGlyphs" aria-hidden="true">A</text><text x="716" y="514" textLength="112" lengthAdjust="spacingAndGlyphs" aria-hidden="true">N</text><text x="864" y="514" textLength="60" lengthAdjust="spacingAndGlyphs" aria-hidden="true">I</text><text x="956" y="514" textLength="112" lengthAdjust="spacingAndGlyphs" aria-hidden="true">N</text><text x="1088" y="514" textLength="116" lengthAdjust="spacingAndGlyphs" aria-hidden="true">G</text><text x="1220" y="514" textLength="112" lengthAdjust="spacingAndGlyphs" aria-hidden="true">K</text><text x="1352" y="514" textLength="112" lengthAdjust="spacingAndGlyphs" aria-hidden="true">A</text><text x="1486" y="514" textLength="174" lengthAdjust="spacingAndGlyphs" aria-hidden="true">M</text><text x="1680" y="514" textLength="116" lengthAdjust="spacingAndGlyphs" aria-hidden="true">O</text><text x="1815" y="514" textLength="116" lengthAdjust="spacingAndGlyphs" aria-hidden="true">T</text></g></g>
+          </svg></h1>
+        </div>
+            <p class="artist-credit">by Agus Manaban</p>
+          </div>
+        </div>
+        <span class="scroll-cue" aria-hidden="true"></span>
+        <div class="journey-progress" aria-hidden="true"><span></span></div>
+        <button class="overview-toggle" aria-label="View all photographs" title="View all photographs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+        <button class="return-toggle" aria-label="Return to the cover" title="Return to the cover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
+      </div>
+    </section>
+    <div class="closing-space" aria-hidden="true"></div>
+  </main>
+  <dialog id="viewer" aria-label="Photograph viewer">
+    <button class="viewer-close" aria-label="Close photograph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <button class="viewer-prev" aria-label="Previous photograph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <img id="viewer-image" alt="">
+    <button class="viewer-next" aria-label="Next photograph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </dialog>
+  <noscript><style>.opening{height:100svh}.scroll-cue{display:none}</style><div class="no-script-gallery"><img src="assets/sharpening-1600.webp" alt="Hands sharpening a blade."><img src="assets/preparing-1600.webp" alt="Hands preparing food."><img src="assets/fish-1600.webp" alt="Hands lifting fish from a basin."><img src="assets/market-1600.webp" alt="Hands exchanging money at a fish stall."><img src="assets/coins-1600.webp" alt="Hands counting coins."><img src="assets/exchange-1600.webp" alt="Hands exchanging coins, with children nearby."><img src="assets/vendor-1600.webp" alt="A close view of a vendor's hands."><img src="assets/carrying-1600.webp" alt="A hand holding a strap at the shoulder."><img src="assets/painting-1600.webp" alt="A hand painting lettering on a memorial."><img src="assets/weaving-1600.webp" alt="Hands weaving thin strips into a basket."></div></noscript>
+</body>
+</html>
