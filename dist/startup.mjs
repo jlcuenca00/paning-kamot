@@ -1,7 +1,7 @@
 // A failed/cached animation module must leave a scrollable album, never a dead cover.
-import('./album.js?v=13').catch(error=>{
+import('./album.js?v=19').catch(error=>{
  console.error('Album animation could not start; using the still gallery.',error);
- document.documentElement.classList.remove('js');
+ document.documentElement.classList.remove('js','landscape-album');
  document.body.classList.remove('loading');document.body.classList.add('ready','startup-fallback');
  document.querySelector('#loader').hidden=true;
  const main=document.querySelector('main'),cover=document.querySelector('.cover-presentation');

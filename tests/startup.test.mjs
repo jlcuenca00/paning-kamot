@@ -17,6 +17,6 @@ async function inspect(url){
  }
 }
 await inspect(new URL(entry,root));
-assert.ok(visited.has(new URL('depth-math.mjs',root).pathname));
+assert.ok(visited.has(new URL('cursor.mjs',root).pathname));
 assert.ok(!visited.has(new URL('depth-thread.mjs',root).pathname));
 console.log('Startup and all changing application modules use the same cache release: passed.');

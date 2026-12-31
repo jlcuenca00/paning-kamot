@@ -1,28 +1,25 @@
 # Paningkamot
 
-A standalone black-and-white photo album by **Agus Manaban**.
+A landscape photographic book by **Agus Manaban**. Drag from high or low on a sheet to peel it; vertical movement changes the fold. Desktop and mobile use the same 3:2 page format. Portrait photographs remain uncropped. Gallery thumbnails return to the selected page.
 
-The cover leads into a scroll-driven depth journey. The final photograph settles into a contact sheet of the complete series. The site includes a real image-loading screen, layered title, mouse parallax, a desktop loupe cursor, fullscreen viewing and a reduced-motion still sequence.
+## Run locally
 
-## Preview locally
-
-No build or package installation is required. From the repository root:
+No build or package installation is needed:
 
 ```sh
 python3 -m http.server 8080 --directory dist
 ```
 
-Open `http://localhost:8080`. Serve the files over HTTP; the animation uses JavaScript modules.
+Open http://localhost:8080. Deploy `dist/` as the static root.
 
 ## Checks
 
-With Node.js installed:
-
 ```sh
-node tests/depth.test.mjs
+node tests/interactions.test.mjs
+node tests/fold.test.mjs
 node tests/startup.test.mjs
 ```
 
-Deploy `dist/` as the static site root. When editing application modules, update their `?v=` release consistently through the import graph; the startup check verifies this.
+Grabfold 0.2.0 is vendored locally under its included MIT license. No external CDN, music, or WebGL requirement. The [former desktop depth gallery](https://github.com/jlcuenca00/paning-kamot/tree/368d5c3d064898ec603bd2403a4e25a95ff25c0b) remains preserved in Git history for reuse separately. `DECISIONLOG.md` records the design changes.
 
-Photography is credited to Agus Manaban. This repository does not grant a license to reuse the photographs.
+Photography remains credited to Agus Manaban; this repository grants no image reuse license.

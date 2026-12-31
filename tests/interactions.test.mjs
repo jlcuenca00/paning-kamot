@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {isForwardExit,onceEntrance} from '../dist/interactions.mjs';
+assert.ok(isForwardExit({dx:-100,dy:20,width:390,elapsed:500}));
+assert.ok(isForwardExit({dx:-30,dy:0,width:1000,elapsed:40}));
+for(const gesture of [{dx:100,dy:0,width:390,elapsed:100},{dx:-5,dy:0,width:390,elapsed:1},{dx:-40,dy:200,width:390,elapsed:100},{dx:-100,dy:0,width:390,elapsed:100,cancelled:true}])assert.equal(isForwardExit(gesture),false);
+let plays=0,cancels=0;const controller=onceEntrance(()=>{plays++;return [{cancel(){cancels++;}}];});
+assert.equal(controller.start(),true);for(let i=0;i<20;i++)assert.equal(controller.start(),false);assert.equal(plays,1);
+controller.settle();controller.start();assert.equal(plays,1);assert.equal(cancels,1);
+const early=onceEntrance(()=>{throw new Error('must not play after navigation');});early.settle();assert.equal(early.start(),false);
+console.log('Forward-end intent and one-time entrance survive hover/reparent/navigation: passed.');

@@ -159,3 +159,67 @@ Mobile validation at 390 × 844: no horizontal overflow (390px client/scroll wid
 - Temporary workspace maintenance removed the uncommitted implementation during the pause. Recovered the published source from the Site repository and reapplied the same changes before publication.
 
 Validation: syntax, route, no-blank final morph, exact contact-sheet target and module release checks pass. Prior desktop preview of this implementation verified loupe feedback, fullscreen top-layer cursor, Tab restoring the native pointer, viewer/focus return, final gallery assembly at last-photo opacity 1, and cover return. Touch/forced-color modes are gated in code but were not separately emulated.
+
+## 2026-12-31 — mobile paper photobook and desktop viewer slides
+
+- User approved a mobile experience with visible paper turning and requested gallery selections to resume the book at the chosen page, without a separate mobile arrow viewer. Desktop gallery viewing must slide on next/previous buttons.
+- Added a dedicated phone/coarse-touch mode with a visible off-white paper sheet, stacked edge, shadow and two-sided 3D turn. Drag follows the pointer immediately; release completes or restores the page based on distance/velocity. Each gesture advances at most one page, with no scroll-driven camera, opacity thresholds or continuous render loop. Returning across the gesture origin restores progress toward zero.
+- Mobile gallery thumbnails select the matching album index and resume flipping. Last-page selection from the gallery stays on that page; sequential arrival retains the simultaneous bump/flash, viewing pause and gallery reveal. Explicit overview and cover controls remain available.
+- Desktop fullscreen navigation now decodes the incoming image before a directional 420ms slide. Animation cancellation on close prevents stale transitions affecting a reopened viewer. Reduced-motion users get immediate changes.
+- Fixed gallery pointer hit testing and cancellation races found during browser QA. Kept desktop depth camera, title masks, gradient, custom mouse cursor, short route, hidden scrollbar, image attribution and startup recovery. All module URLs use release 14.
+- GitHub remains manual, as requested; no GitHub account or repository changes were made.
+
+Validation: syntax, existing route/layout/ending/cache tests, and new gesture tests passed. At 390 × 844 browser preview, a drag advanced index 0→1; reverse turning worked; selecting the coins gallery thumbnail entered reading mode at index 5 with viewer.open=false, then the next drag advanced to 6. Desktop next/previous viewer controls changed cover→sharpening→cover through the slide flow, and Escape restored focus. The preview used mouse-driven drags at a phone-sized viewport; physical-device touch latency and GPU performance were not measured here.
+
+## 2026-12-31 — unified landscape Grabfold album
+
+- User approved using Grabfold and replacing both desktop/mobile interfaces with a landscape photobook. The one portrait photograph stays uncropped within the same 3:2 paper page.
+- Vendored Grabfold 0.2.0 from the npm registry, with its MIT license, using its DOM folding engine. The fold responds to grab height and ongoing horizontal/vertical movement; no custom flat-hinge approximation, WebGL requirement, external runtime CDN, page-turn audio or music was added. Block/multiple-page grabs are disabled.
+- Both screen sizes now use one landscape sheet, gallery thumbnails jump to its matching page, and the final print retains bump/flash and viewing pause before gallery reveal. Kept the layered cover, right-aligned credit below the cover sheet, gradient and desktop cursor.
+- Corrected the adapter's page offset found in preview: no-cover single-page positions begin at -1, so photo index maps to library position index minus one. Tests cover all eleven positions including cover and final image.
+- Preserved the former desktop depth project as experiments/desktop-depth-v13.zip, containing the full original tracked source and assets from commit 9efe395cfad68e220ec06380977bb0224361003a, for separate reuse. Removed the unused active custom-flip and depth-camera modules; their originals remain in that archive.
+- Active application uses release 15 consistently. The pinned vendor folder is versioned independently. GitHub remains manual; no repository/account actions were taken.
+
+Validation: actual Grabfold geometry tests passed for high/low grab points, live vertical changes and finite fold polygons. All eleven index mappings and startup import-version checks passed. Desktop preview confirmed diagonal high/low drags advancing cover → sharpening → preparing, gallery jump to preparing, and no application console errors. At a 390 × 844 viewport, book bounds were 359 × 237px (landscape), horizontal overflow was absent, diagonal turning worked, and the portrait image was fully contained on its landscape sheet. Physical-device GPU/touch performance remains for user review; preview drags used a mouse.
+
+
+## 2026-12-31 — deliberate album ending and one-time cover entrance
+
+- Removed the last photograph's white flash and timed gallery opening. It remains visible until a deliberate forward swipe/drag beyond the last sheet opens the contact sheet; ArrowRight/PageDown provide the equivalent keyboard action. Reverse, tiny, vertical and cancelled gestures do not trigger the overview. Retained the small arrival bump.
+- Root cause of the title replay: the fold engine reparents the cover during its hover preview, restarting its CSS entrance before that entrance finishes. Disabled those CSS entrances in the unified album and moved them to one guarded Web Animations controller. The same controller applies on mobile: touch, cancelled peels, gallery return and page navigation cannot replay it. A fresh page load is the only new entrance opportunity. Reduced-motion remains respected.
+- Release 16 updates all active application import URLs. GitHub remains manual.
+
+Validation: syntax, import-version, actual fold geometry, all eleven index mappings, forward-end gesture and one-time animation-controller checks passed. Desktop browser verified zero flash elements, last-page selection staying in reading mode, a forward drag opening all eleven thumbnails, and settled title opacity/transform after repeated edge hover. Mobile shares the controller and CSS override; physical-phone touch/performance was not tested in this session.
+
+
+## 2026-12-31 — predecoded pages and balanced print spacing
+
+- Fixed first-reveal image flashing: the adapter previously created most full-size images only when Grabfold first revealed that sheet. It now prepares every reading image eagerly, waits for load/decode behind the existing progress loader, and reuses those same elements across sheet eviction/re-rendering. Synchronous decoding on the retained page elements avoids opting into a blank intermediate async paint. Removed the eight-second early-unlock timer; progress covers all eleven reading photos. Failed requests settle rather than deadlocking the loader. Responsive source selection remains unchanged.
+- Removed the oversized bottom paper border; all four paper margins now use the same padding. Centered the album host with equal top/bottom insets on desktop and mobile. Portraits and other aspect ratios remain fully contained and centered. Attribution stays outside the sheet.
+- Release 17; preserve deliberate final swipe, once-per-load cover entrance, existing gallery behavior and manual GitHub upload.
+
+Validation: all existing gesture, one-time entrance, startup/version and real-fold geometry checks passed. Desktop preview measured equal page padding (17.719px) and matching viewport top/bottom clearance (about 93.5px). Portrait selection was fully loaded with centered object positioning; a forward peel reached the next loaded photograph. Mobile uses the same symmetric padding and equal host insets; physical-device behavior was not measured.
+
+
+## 2026-12-31 — cover-only alignment and larger attribution
+
+- Browser measurement found the cover's nested image intrinsic height expanding its grid child: its top gap was about 18.7px, bottom only 6.7px. Bound the cover wrapper directly to equal paper insets so it cannot overrun the available content height. Retained the image/title composition together and all other photo sizing.
+- Increased right-aligned photographer attribution to 13px on mobile and a 13–17px responsive range on desktop. Release 18; once-per-load title and predecoded pages preserved.
+
+- Follow-up request: increased desktop book allocation from 80% to 90% viewport height and from 88% to 94% width; mobile retains its own 12svh/4vw insets. Replaced warm/cool background accents with a neutral white-to-gray vignette and very faint horizontal paper texture, matching the monochrome photography.
+Validation: cover preview measured equal top/bottom gaps of 18.71875px, attribution 14.993px at desktop width. Startup and interaction regressions passed.
+
+
+## 2026-12-31 — photographer credit fade
+
+- Replaced the credit's immediate hidden toggle with a 450ms opacity transition when the active sheet changes. It fades back on returning to the cover without replaying the cover/title entrance. Kept it outside the paper, right aligned, and inaccessible to assistive technology while concealed. Reduced motion uses an immediate state change. Release 19.
+- GitHub synchronization remains blocked by missing access to the requested repository; no GitHub push was performed.
+
+Validation: syntax, startup/version, entrance and end-gesture checks passed.
+
+
+## 2026-12-31 — GitHub synchronization
+
+- User supplied the correct repository: jlcuenca00/paning-kamot. Confirmed write access; earlier 404 responses were for the different name paningkamot.
+- Sync the current release 19 photobook, vendor license, tests, image manifest and documentation. Preserve matching existing photo/font blobs. The former depth gallery remains at commit 368d5c3d064898ec603bd2403a4e25a95ff25c0b; link to that immutable snapshot rather than duplicating the complete source/assets in an additional ZIP.
+- Exclude Sites hosting identity from the portable GitHub source. No GitHub Pages or repository settings changes are included.
