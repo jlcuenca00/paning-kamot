@@ -11,3 +11,6 @@
 .landscape-host .artist-credit{transition:opacity .45s ease;pointer-events:none}
 .landscape-host .artist-credit.is-concealed{opacity:0}
 @media(prefers-reduced-motion:reduce){.landscape-host .artist-credit{transition:none}}
+
+/* The moving sheet may leave the book outline; keep its own crease masks intact. */
+.landscape-host .grabfold-frame,.landscape-host .grabfold{overflow:visible!important}

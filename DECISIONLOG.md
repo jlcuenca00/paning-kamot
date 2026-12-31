@@ -218,8 +218,9 @@ Validation: cover preview measured equal top/bottom gaps of 18.71875px, attribut
 Validation: syntax, startup/version, entrance and end-gesture checks passed.
 
 
-## 2026-12-31 — GitHub synchronization
+## 2026-12-31 — free page silhouette during peels
 
-- User supplied the correct repository: jlcuenca00/paning-kamot. Confirmed write access; earlier 404 responses were for the different name paningkamot.
-- Sync the current release 19 photobook, vendor license, tests, image manifest and documentation. Preserve matching existing photo/font blobs. The former depth gallery remains at commit 368d5c3d064898ec603bd2403a4e25a95ff25c0b; link to that immutable snapshot rather than duplicating the complete source/assets in an additional ZIP.
-- Exclude Sites hosting identity from the portable GitHub source. No GitHub Pages or repository settings changes are included.
+- User observed the turning page being cut to the album rectangle. Grabfold intentionally sets overflow:hidden on single-page books and overflow-x:clip on its outer frame. Overrode those two outer boundaries in the album adapter stylesheet so the folded sheet and shadow can extend into the surrounding background on desktop and mobile.
+- Preserve the renderer's actual paper/crease polygon clips and page-face bounds: these define the fold rather than the unwanted rectangular viewport. Keep document overflow hidden to avoid scrollbars from moving sheets. Vendor code stays unmodified. Release 20.
+
+Validation: actual fold geometry, photo index mapping, startup/version and interaction tests passed. Browser confirmed computed overflow:visible on both book/frame, retained flap overflow:hidden, and working diagonal page turn.

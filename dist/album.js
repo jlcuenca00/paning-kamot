@@ -1,4 +1,4 @@
-import {isForwardExit,onceEntrance} from './interactions.mjs?v=19';
+import {isForwardExit,onceEntrance} from './interactions.mjs?v=20';
 import {Grabfold} from './vendor/grabfold-0.2.0/index.js';
 const sequence = [
  {id:'sharpening',style:'intimate',w:2048,h:1365,alt:'Hands guiding a blade over a sharpening stone beside a bucket of water.'},
@@ -88,4 +88,4 @@ const waits=pageImages.map(img=>new Promise(resolve=>{
 }));
 // Do not unlock on a timer while later sheets are still downloading.
 Promise.all([...waits,document.fonts.load('700 16px Bodoni').catch(()=>{})]).then(()=>{loader.classList.add('finished');document.body.classList.remove('loading');document.body.classList.add('ready');entrance.start();setTimeout(()=>loader.hidden=true,700);});
-import('./cursor.mjs?v=19').then(({initCursor})=>initCursor()).catch(()=>{});
+import('./cursor.mjs?v=20').then(({initCursor})=>initCursor()).catch(()=>{});
